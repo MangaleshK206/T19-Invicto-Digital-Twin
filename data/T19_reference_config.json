@@ -1,0 +1,78 @@
+{
+  "vehicle": {
+    "mass_kg": 1785.0,
+    "cd": 0.28,
+    "frontal_area_m2": 2.65,
+    "crr": 0.012,
+    "air_density": 1.2,
+    "gravity": 9.81,
+    "wheel_radius_m": 0.3449,
+    "gear_ratio": 8.49,
+    "transmission_efficiency": 0.95,
+    "auxiliary_power_w": 300.0,
+    "regeneration_fraction": 0.5,
+    "rotational_mass_factor": 1.0,
+    "road_grade_pct": 0.0,
+    "wind_mps": 0.0
+  },
+  "battery": {
+    "ns": 168,
+    "np": 1,
+    "cell_capacity_ah": 6.5,
+    "cell_nominal_v": 1.2,
+    "cell_mass_kg": 0.1733,
+    "cell_v_min": 1.0,
+    "cell_v_max": 1.45,
+    "max_discharge_a_per_cell": 188.0,
+    "max_charge_a_per_cell": 188.0,
+    "r0_ohm": 0.0019,
+    "r1_ohm": 0.001,
+    "c1_f": 6000.0,
+    "thermal_resistance_k_w": 0.25,
+    "heat_capacity_j_kgk": 950.0,
+    "initial_soc": 0.6,
+    "min_soc": 0.4,
+    "max_soc": 0.8,
+    "ambient_c": 25.0,
+    "initial_temp_c": 25.0,
+    "temp_derate_start_c": 40.0,
+    "max_temp_c": 55.0
+  },
+  "motor": {
+    "type": "PMSM (similar Toyota IPM \u2020)",
+    "peak_power_kw": 83.73,
+    "peak_torque_nm": 206.0,
+    "max_rpm": 6600.0,
+    "pole_pairs": 4,
+    "flux_wb": 0.0752,
+    "ld_h": 0.000617,
+    "lq_h": 0.001221,
+    "rs_ohm": 0.0436,
+    "max_phase_peak_a": 695.0,
+    "iron_loss_at_max_rpm_w": 1750.0,
+    "mechanical_loss_fraction": 0.009
+  },
+  "inverter": {
+    "switching_frequency_hz": 10000.0,
+    "mosfet_rds_on_ohm": 0.0009,
+    "diode_drop_v": 1.2,
+    "esw_ref_j": 0.003,
+    "erec_ref_j": 0.001,
+    "reference_current_a": 100.0,
+    "reference_voltage_v": 400.0,
+    "modulation": "SVPWM",
+    "modulation_index": 0.9,
+    "max_rms_phase_current_a": 491.0
+  },
+  "generator": {
+    "max_power_kw": 31.1,
+    "load_share": 0.28,
+    "soc_target": 0.6,
+    "soc_feedback_kw_per_soc": 40.0,
+    "ramp_kw_per_s": 25.0,
+    "min_running_power_kw": 0.0
+  },
+  "sim": {
+    "dt_s": 1.0
+  }
+}

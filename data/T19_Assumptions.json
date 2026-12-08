@@ -1,0 +1,36 @@
+{
+  "assumptions": [
+    "Proxy from the T15 Hycross workbook; not published for the Invicto \u2020",
+    "Overall reduction from the T15 Hycross workbook (same transaxle) \u2020",
+    "Unit 1 class assumption \u2020",
+    "Brochure: AC synchronous motor; Prius IPM data used for parameters \u2020",
+    "Rated speed from the T15 Hycross workbook \u2020; below the speed a 170 km/h top speed needs",
+    "4th-gen Toyota Prius IPMSM, Gierczynski et al. Energies 2024 \u2020",
+    "4th-gen Toyota Prius IPMSM \u2020",
+    "4th-gen Toyota Prius IPMSM \u2020",
+    "4th-gen Toyota Prius IPMSM \u2020",
+    "4th-gen Toyota Prius IPMSM \u2020",
+    "Toyota hybrid Ni-MH cell 6.5 Ah (Prius pack data); Invicto cell not published \u2020",
+    "Derived: 1.04 kg module \u00f7 6 cells \u2020",
+    "Derived: 37.9 kW pack capability \u00f7 201.6 V \u2020",
+    "Same as discharge \u2020",
+    "Modelling assumption (1.0 V per cell) \u2020",
+    "Study guide: 1.4\u20131.45 V full charge \u2020",
+    "Derived: 11.4 m\u03a9 Panasonic module \u00f7 6 cells (NREL) \u2020",
+    "Assumed Thevenin polarization resistance; needs HPPC data \u2020",
+    "Assumed Thevenin RC capacitance; needs HPPC data \u2020",
+    "T15 workbook 40\u201380 % usable window (0.68 kWh) \u2020",
+    "0.278 \u00d7 112 kW engine: electrical path of the planetary gear (\u03c1 = 0.385 \u2020)",
+    "Electrical-path share \u03c1/(1+\u03c1) of the planetary gear \u2020",
+    "Illustrative IGBT equivalent (13_Losses not filled in); device not published \u2020",
+    "Unit 3 assumed switching frequency \u2020"
+  ],
+  "not_published": [
+    "usable battery energy",
+    "cell supplier",
+    "engine power alone",
+    "Cd",
+    "inverter device",
+    "motor parameters"
+  ]
+}
