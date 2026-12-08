@@ -21,13 +21,47 @@ const flowColors = {
   reverse: [.74, .28, 1],
 };
 
+// Where the 3D renderer and car model can be fetched from, tried in order.
+// 1) Streamlit static serving (needs .streamlit/config.toml + static/ at the repo root)
+// 2) The same files straight from the GitHub repo (works even if static serving is off)
+const REPO_RAW = "https://raw.githubusercontent.com/MangaleshK206/T19-Invicto-Digital-Twin/main/static/";
+const VIEWER_URLS = [
+  new URL("app/static/model-viewer-4.1.0.js", document.baseURI).href,
+  REPO_RAW + "model-viewer-4.1.0.js",
+  "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js",
+];
+const MODEL_URLS = [
+  new URL("app/static/qashqai-xray.glb", document.baseURI).href,
+  REPO_RAW + "qashqai-xray.glb",
+];
+
+async function reachable(url) {
+  try {
+    const response = await fetch(url, {method: "HEAD"});
+    return response.ok && !(response.headers.get("content-type") || "").includes("text/html");
+  } catch { return false; }
+}
+
+async function firstReachable(urls) {
+  for (const url of urls) if (await reachable(url)) return url;
+  throw new Error("none of the 3D file locations answered: " + urls.join(" | "));
+}
+
 async function loadRenderer() {
   if (customElements.get("model-viewer")) return;
   renderer ??= (async () => {
-    const response = await fetch(new URL("app/static/model-viewer-4.1.0.js", document.baseURI));
-    if (!response.ok) throw new Error("Renderer unavailable");
-    const url = URL.createObjectURL(new Blob([await response.text()], {type:"text/javascript"}));
-    try { await import(url); } finally { URL.revokeObjectURL(url); }
+    let lastError;
+    for (const url of VIEWER_URLS) {
+      try {
+        const response = await fetch(url);
+        const type = response.headers.get("content-type") || "";
+        if (!response.ok || type.includes("text/html")) throw new Error("HTTP " + response.status + " at " + url);
+        const blobUrl = URL.createObjectURL(new Blob([await response.text()], {type: "text/javascript"}));
+        try { await import(blobUrl); } finally { URL.revokeObjectURL(blobUrl); }
+        return;
+      } catch (error) { lastError = error; console.warn("3D renderer source failed:", error); }
+    }
+    throw lastError ?? new Error("Renderer unavailable");
   })().catch(error => {renderer = undefined; throw error;});
   return renderer;
 }
@@ -239,16 +273,17 @@ function mount(root) {
     status.textContent = "This device could not render the 3D view. The part buttons still show live readings.";
   });
   status.textContent = "Loading the Qashqai powertrain…";
-  loadRenderer().then(() => {
+  loadRenderer().then(async () => {
     if (!alive) return;
     view.cameraOrbit = cameraViews.home;
     view.autoRotateDelay = 900;
     view.rotationPerSecond = "7deg";
     setOrbit(orbitEnabled);
-    view.src = new URL("app/static/qashqai-xray.glb", document.baseURI).href;
+    view.src = await firstReachable(MODEL_URLS);
     viewport.hidden = false;
-  }).catch(() => {
-    if (alive) status.textContent = "The 3D renderer did not load. The live component data is still available.";
+  }).catch(error => {
+    console.error("3D view failed:", error);
+    if (alive) status.textContent = "The 3D renderer did not load (" + (error && error.message ? error.message : "unknown error") + "). The live component data is still available.";
   });
   return {
     update(next) {
